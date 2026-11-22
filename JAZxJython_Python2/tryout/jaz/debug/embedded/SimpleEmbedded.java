@@ -1,4 +1,4 @@
-package debug.embedded;
+package jaz.debug.embedded;
 
 import org.python.util.PythonInterpreter; 
 import org.python.core.*; 

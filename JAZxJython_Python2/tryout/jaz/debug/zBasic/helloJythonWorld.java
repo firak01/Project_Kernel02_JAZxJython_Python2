@@ -1,4 +1,4 @@
-package debug.zBasic;
+package jaz.debug.zBasic;
 
 import java.io.File;
 

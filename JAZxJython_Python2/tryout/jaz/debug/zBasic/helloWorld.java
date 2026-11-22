@@ -1,4 +1,4 @@
-package debug.zBasic;
+package jaz.debug.zBasic;
 
 public class helloWorld {
 
