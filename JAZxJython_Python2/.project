@@ -3,6 +3,7 @@
 	<name>JAZxJython_Python2</name>
 	<comment></comment>
 	<projects>
+		<project>JYZKernelEngine</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>
