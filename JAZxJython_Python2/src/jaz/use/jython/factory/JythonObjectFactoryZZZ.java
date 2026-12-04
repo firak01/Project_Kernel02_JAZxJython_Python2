@@ -2,6 +2,8 @@ package jaz.use.jython.factory;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -47,7 +49,13 @@ public class JythonObjectFactoryZZZ {
         String sScriptPathCanonical = null;
 
         try {
-            File fileScript = new File(sScriptPath);
+        	Path pathScript = Paths.get(sScriptPath);
+        	Path p2 = pathScript.toAbsolutePath();
+        	System.out.println(p2.toString());
+        	
+            //File fileScript = new File(sScriptPath);
+        	File fileScript = new File(p2.toString());
+            System.out.println("Absoluter Pfad= " + fileScript.getAbsolutePath());
 
             if (!fileScript.exists()) {
                 throw new IllegalArgumentException(

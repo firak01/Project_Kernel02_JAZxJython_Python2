@@ -14,5 +14,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry combineaccessrules="false" kind="src" path="/Tryout_Jython_Java8"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/JAZKernelEngine"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>
