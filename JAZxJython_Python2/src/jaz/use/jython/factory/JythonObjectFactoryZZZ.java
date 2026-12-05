@@ -53,7 +53,6 @@ public class JythonObjectFactoryZZZ {
         	Path p2 = pathScript.toAbsolutePath();
         	System.out.println(p2.toString());
         	
-            //File fileScript = new File(sScriptPath);
         	File fileScript = new File(p2.toString());
             System.out.println("Absoluter Pfad= " + fileScript.getAbsolutePath());
 
