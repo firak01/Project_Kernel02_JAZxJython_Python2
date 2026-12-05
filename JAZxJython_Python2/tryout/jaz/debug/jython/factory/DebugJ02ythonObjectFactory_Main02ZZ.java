@@ -13,16 +13,43 @@ import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
 
-public class DebugJythonObjectFactory_Main02ZZ {
+public class DebugJ02ythonObjectFactory_Main02ZZ {
 
     public static void main(String[] args) {
     	
     	JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
 
         try {
-        	//TODOGOON20261127;//Das Ziel soll es sein aus einem Kernel-Projekt eine Python Klasse aufzurufen
-        	//als Dummy:    C:\1fgl\repo\EclipseOxygen_V02\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\DummyTryoutObjectJYZ.py
+        	//Bisher wurde nur eine Pyhton Klasse aus dem gleichen Projekt aufgerufen
+        	//C:\1fgl\repo\EclipseOxygen\Project_Kernel02_JAZxJython_Python2\JAZxJython_Python2\script\helloJava_I_am_a_python_class.py
+        	//Pfad in JAZxJython_Python2: "script/helloJava_I_am_a_python_class.py"
+    		//Klassenname:                "HelloPython",
         	
+        	//Jetzt ist das Ziel: Aus einem anderen Kernel-Projekt eine Python Klasse aufzurufen.
+        	//Und das soll auf jeder Maschine funktionieren, egal wie dort der Pfad des Repositories lautet.
+        	//z.B. aus einem echten Jython-Projekt den Dummy, der mal hier, mal dort liegt:
+        	//C:\1fgl\repo\EclipseOxygen_V02\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\DummyTryoutObjectJYZ.py
+        	//C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\DummyTryoutObjectJYZ.py
+        	
+        	/*Die Idee ist analog zum JavaClassLoader in Python
+      	  	einen PythonClassLoader in Java zu haben
+      	  	C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\JYZKernelEngineUserJAZ\tryout03_String02JYZ.py
+      	  
+      	  	oJythonKernel = JythonKernelJYZ()
+			oJythonKernel.addProject('JAZKernelEngine', 'Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine')
+			oJythonKernel.loadProjectPaths()
+			  
+			Also: Name des Projekts, Projektpfad
+        	 */
+        	
+          	//Merke: Durch IProjektZZZ wurde beim JavaClassloader es einfach gemacht Scripte in anderen Projekten zu identifizieren.
+        	//Diese Lösung noch verbessern: 
+        	//		Es noch einfacher machen, indem es eine ProjectPythonFactoryZZZ gibt,                  	
+        	//      bei der im Konstruktor die Angaben für ein Projekt mitgegeben werden.
+        	//
+        	//Merke: Es gibt noch die JythonObjectToJavaFactoryZZZ, bei der es aber um Jython-Klassen Objekte geht, die ein Java Interface implementieren.
+          	
+		           	
         	String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
@@ -32,7 +59,11 @@ public class DebugJythonObjectFactory_Main02ZZ {
 		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
 		    IProjectZZZ objProjectPyz = new ProjectZZZ("Project_PYZKernelEngine", "PYZKernelEngine");
 		    
-		    
+		    //Ohne Komfortfunktion:
+		    //String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    //String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    //String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
+		   		    		    
 		    String sDirectoryPathRelativ = "pyz";
 		    //String sFileName = "HelloTryoutPYZ.py";
 		    String sFileName = "HelloTryout_ClassWithConstructorPYZ.py";
@@ -41,30 +72,8 @@ public class DebugJythonObjectFactory_Main02ZZ {
 		  
 		    //String sClassName = "HelloTryoutPYZ";
 		    String sClassName = "HelloTryout_ClassWithConstructorPYZ";
-		    
-//		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
-//		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
-//		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
 		   
-        	
-        	
-        	/*Die Idee ist analog zum JavaClassLoader in Python
-        	  einen PythonClassLoader in Java zu haben
-        	  C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\JYZKernelEngineUserJAZ\tryout03_String02JYZ.py
-        	  
-        	  oJythonKernel = JythonKernelJYZ()
-			  oJythonKernel.addProject('JAZKernelEngine', 'Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine')
-			  oJythonKernel.loadProjectPaths()
-			  
-			  Also: Name des Projekts, Projektpfad
-        	 */
-        	//TODOGOON20261127; //Vereinfache beim JavaClassloader in Jython die Argumente. Also keine Redundanz in den Angaben.
-        	
-        	//"script/helloJava_I_am_a_python_class.py"
-		    //                        "HelloPython",
-		    
-        	//Definiere zuerst ein Python Objekt
-		    //sValue = "\\..\\..\\.." + FileEasyZZZ.sDIRECTORY_SEPARATOR + sValue;
+        	//Definiere zuerst ein Python Objekt		    
         	PyObject objPython =
                     factory.create(
                         sFilePathTotal,

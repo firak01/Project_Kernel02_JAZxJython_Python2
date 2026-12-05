@@ -17,9 +17,28 @@ Kapitel 10 building Factory
 Dieses Beispiel wird im Buch bezeichnet als "Loosely Coupled Object Factory"
 
 Hierin wird aber eine .toJava verwendet.
-Demnach ist ein Java Interface zwingend notwendig.
+Demnach ist ein Java Interface zwingend notwendig!!!
+Die Jython-Klassen Objekte müssen dann dieses Java Interface implementieren. 
+(siehe:
+ C:\1fgl\repo\EclipseOxygen\Tryout_Jython_Java8\Tryout_Jython_Java8\bookDefinitiveGuideToJython_c10c\org\jython\book03\interfaces\BuildingType.java
+ 
+ und die Jython - Klasse:
+ C:\1fgl\repo\EclipseOxygen\Tryout_Jython_Java8\Tryout_Jython_Java8\bookDefinitiveGuideToJython_c10c\building03\Building03.py
+ 
+ Darin wird dann folgendes gemacht, um von dem JavaInterface zu erben.
+ 
+ 	from org.jython.book03.interfaces import BuildingType
+	class Building(BuildingType):
+	
+ )
+
 Solch ein Java Interface kann in Eclipse nur in einem Java - Projekt liegen.
-               Da Projekt kann dann hier eingebunden werden.
+               Das Projekt kann dann hier einfach als Java Projekt eingebunden werden.
+
+20261205:
+Ich verfolge diesen Weg erst einmal nicht weiter, 
+da es mir erst einmal darum geht normale Python-Klassen in Java nutzen zu können.
+Dann liegt darin ein Schwerpunkt diese Python Klassen im Workspace zu finden.
 
  * @author Fritz Lindhauer
  *
