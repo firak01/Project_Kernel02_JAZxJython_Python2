@@ -11,6 +11,9 @@ import org.python.core.Py;
 import org.python.core.PyObject;
 import org.python.util.PythonInterpreter;
 
+import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
+
 /**
  * Factory zum Erzeugen von Python-Objekten aus Java.
  *
@@ -38,69 +41,76 @@ public class JythonObjectFactoryZZZ {
             String sScriptPath,
             String sClassName,
             Object... args) {
+    	PyObject pythonObject = null;
+    	main:{
 
-        if (sScriptPath == null || sClassName == null) {
-            throw new IllegalArgumentException(
-                "ScriptPath und ClassName dürfen nicht null sein."
-            );
-        }
+	        if (sScriptPath == null || sClassName == null) {
+	            throw new IllegalArgumentException(
+	                "ScriptPath und ClassName dürfen nicht null sein."
+	            );
+	        }
+	
+	        PythonInterpreter python = null;
+	        String sScriptPathCanonical = null;
 
-        PythonInterpreter python = null;
-        String sScriptPathCanonical = null;
-
-        try {
-        	Path pathScript = Paths.get(sScriptPath);
-        	Path p2 = pathScript.toAbsolutePath();
-        	System.out.println(p2.toString());
-        	
-        	File fileScript = new File(p2.toString());
-            System.out.println("Absoluter Pfad= " + fileScript.getAbsolutePath());
-
-            if (!fileScript.exists()) {
-                throw new IllegalArgumentException(
-                    "Python-Script nicht gefunden: "
-                    + sScriptPath
-                );
-            }
-
-            sScriptPathCanonical =
-                fileScript.getCanonicalPath();
-
-            // Interpreter für dieses Script holen
-            python = getInterpreter(
-                sScriptPathCanonical
-            );
-
-            // Python-Klasse aus dem Namespace holen
-            PyObject pythonClass =
-                python.get(sClassName);
-
-            if (pythonClass == null) {
-                throw new IllegalArgumentException(
-                    "Python-Klasse nicht gefunden: "
-                    + sClassName
-                );
-            }
-
-            // Java-Argumente in PyObject-Argumente umwandeln
-            PyObject[] pyArgs = new PyObject[args.length];
-
-            for (int i = 0; i < args.length; i++) {
-                pyArgs[i] = Py.java2py(args[i]);
-            }
-
-            // Python-Objekt erzeugen
-            PyObject pythonObject =
-                pythonClass.__call__(pyArgs);
-
-            return pythonObject;
-
-        } catch (IOException e) {
-            throw new RuntimeException(
-                "Fehler beim Zugriff auf Python-Script.",
-                e
-            );
-        }
+	        try {	        	
+	        	Path pathScript = Paths.get(sScriptPath);
+	        	Path p2 = pathScript.toAbsolutePath();
+	        	System.out.println(p2.toString());
+	        	
+	        	File fileScript = new File(p2.toString());
+	            System.out.println("Absoluter Pfad= " + fileScript.getAbsolutePath());
+	
+	            if (!fileScript.exists()) {
+	                throw new IllegalArgumentException(
+	                    "Python-Script nicht gefunden: "
+	                    + sScriptPath
+	                );
+	            }
+	
+	            sScriptPathCanonical =
+	                fileScript.getCanonicalPath();
+	
+	            // Interpreter für dieses Script holen
+	            python = getInterpreter(
+	                sScriptPathCanonical
+	            );
+	
+	            // Python-Klasse aus dem Namespace holen
+	            PyObject pythonClass =
+	                python.get(sClassName);
+	
+	            if (pythonClass == null) {
+	                throw new IllegalArgumentException(
+	                    "Python-Klasse nicht gefunden: "
+	                    + sClassName
+	                );
+	            }
+	
+	            // Java-Argumente in PyObject-Argumente umwandeln
+	            PyObject[] pyArgs = new PyObject[args.length];
+	
+	            for (int i = 0; i < args.length; i++) {
+	                pyArgs[i] = Py.java2py(args[i]);
+	            }
+	
+	            // Python-Objekt erzeugen
+	            pythonObject =
+	                pythonClass.__call__(pyArgs);
+	
+	            
+	
+	        } catch (IOException e) {
+	            throw new RuntimeException(
+	                "Fehler beim Zugriff auf Python-Script.",
+	                e
+	            );
+//	         }catch (ExceptionZZZ e) {
+//	        		// TODO Auto-generated catch block
+//	        		e.printStackTrace();
+	        }
+    	}//end main:
+        return pythonObject;
     }
 
     /**

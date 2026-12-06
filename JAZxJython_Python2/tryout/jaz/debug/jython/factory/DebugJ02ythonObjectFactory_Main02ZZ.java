@@ -10,6 +10,7 @@ import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
+import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
 
@@ -59,17 +60,17 @@ public class DebugJ02ythonObjectFactory_Main02ZZ {
 		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
 		    IProjectZZZ objProjectPyz = new ProjectZZZ("Project_PYZKernelEngine", "PYZKernelEngine");
 		    
-		    //Ohne Komfortfunktion:
-		    //String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
-		    //String sRepo = ReflectWorkspaceZZZ.readRepoPath();
-		    //String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
-		   		    		    
-		    String sDirectoryPathRelativ = "pyz";
-		    //String sFileName = "HelloTryoutPYZ.py";
+//		    //String sFileName = "HelloTryoutPYZ.py";
 		    String sFileName = "HelloTryout_ClassWithConstructorPYZ.py";
-		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectPyz, sDirectoryPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.tryout);
+		    String sDirectoryPyzPathRelativ = "pyz";
+		    
+		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProjectPyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.tryout);
 		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
-		  
+			
+		    //Dieser Weg baut in einer Richtung den Pfad auf
+		    String sFilePathTotal2 = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectPyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.tryout);
+		    System.out.println("sFilePathTotal2='" + sFilePathTotal2 + "'");
+			  
 		    //String sClassName = "HelloTryoutPYZ";
 		    String sClassName = "HelloTryout_ClassWithConstructorPYZ";
 		   
