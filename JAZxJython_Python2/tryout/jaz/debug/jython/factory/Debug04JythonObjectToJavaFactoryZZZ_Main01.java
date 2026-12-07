@@ -55,6 +55,7 @@ public class Debug04JythonObjectToJavaFactoryZZZ_Main01 {
 
     public static void main(String[] args) {
     	
+    	TODOGOON20261207 Konstruktor am Buchoriginal anlehnen. Erst einmal.
     	JythonObjectToJavaFactoryZZZ factory = new JythonObjectToJavaFactoryZZZ();
     	//JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
 
