@@ -4,7 +4,7 @@ import org.python.core.PyObject;
 
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
 
-public class Debug02JythonObjectFactory_Main01ZZZ {
+public class Debug02JythonObjectFactoryZZZ_Main01 {
 
     public static void main(String[] args) {
     	

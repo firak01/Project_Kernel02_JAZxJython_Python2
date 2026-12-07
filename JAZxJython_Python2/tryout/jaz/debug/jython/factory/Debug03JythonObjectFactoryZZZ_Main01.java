@@ -13,15 +13,17 @@ import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
+import jaz.use.jython.factory.JythonObjectToJavaFactoryZZZ;
 
-public class DebugJ02ythonObjectFactory_Main02ZZ {
+public class Debug03JythonObjectFactoryZZZ_Main01 {
 
     public static void main(String[] args) {
     	
+    	//JythonObjectToJavaFactoryZZZ factory = new JythonObjectToJavaFactoryZZZ();
     	JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
 
         try {
-        	//Bisher wurde nur eine Pyhton Klasse aus dem gleichen Projekt aufgerufen
+        	//Bisher wurde nur eine Python Klasse aus dem gleichen Projekt aufgerufen
         	//C:\1fgl\repo\EclipseOxygen\Project_Kernel02_JAZxJython_Python2\JAZxJython_Python2\script\helloJava_I_am_a_python_class.py
         	//Pfad in JAZxJython_Python2: "script/helloJava_I_am_a_python_class.py"
     		//Klassenname:                "HelloPython",
@@ -43,54 +45,62 @@ public class DebugJ02ythonObjectFactory_Main02ZZ {
 			Also: Name des Projekts, Projektpfad
         	 */
         	
+        	String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+        	
           	//Merke: Durch IProjektZZZ wurde beim JavaClassloader es einfach gemacht Scripte in anderen Projekten zu identifizieren.
         	//Diese Lösung noch verbessern: 
         	//		Es noch einfacher machen, indem es eine ProjectPythonFactoryZZZ gibt,                  	
         	//      bei der im Konstruktor die Angaben für ein Projekt mitgegeben werden.
         	//
         	//Merke: Es gibt noch die JythonObjectToJavaFactoryZZZ, bei der es aber um Jython-Klassen Objekte geht, die ein Java Interface implementieren.
-          	
-		           	
-        	String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
-		    System.out.println(sLog);
+        	//       Diese wird dann auf das gleiche Pythonscript in einem Folgebeispiel angewendet.
+        	//       Dabei wird dann das Java-Objekt mit dem Interface definiert.
+          	      	        
+		    IProjectZZZ objProjectJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
+
+		    //C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJYZ.py
+		    String sFileName = "HelloSrcWithInterfaceJAZ.py";
+		    String sDirectoryPyzPathRelativ = "jyz";
 		    
-		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
-		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    
-		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
-		    IProjectZZZ objProjectPyz = new ProjectZZZ("Project_PYZKernelEngine", "PYZKernelEngine");
-		    
-//		    //String sFileName = "HelloTryoutPYZ.py";
-		    String sFileName = "HelloTryout_ClassWithConstructorPYZ.py";
-		    String sDirectoryPyzPathRelativ = "pyz";
-		    
-		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProjectPyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.tryout);
+		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
 		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
 			
 		    //Dieser Weg baut in einer Richtung den Pfad auf
-		    String sFilePathTotal2 = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectPyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.tryout);
+		    String sFilePathTotal2 = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
 		    System.out.println("sFilePathTotal2='" + sFilePathTotal2 + "'");
 			  
-		    //String sClassName = "HelloTryoutPYZ";
-		    String sClassName = "HelloTryout_ClassWithConstructorPYZ";
+		    String sClassName = "HelloSrcWithInterfaceJAZ";
 		   
-        	//Definiere zuerst ein Python Objekt		    
-        	PyObject objPython =
-                    factory.create(
-                        sFilePathTotal,
-                        sClassName,
-                        "Firak01"
-                    );
-        	
+        	//Definiere zuerst ein Python Objekt, hier mit Argument		    
+//        	PyObject objPython =
+//                    factory.create(
+//                        sFilePathTotal,
+//                        sClassName,
+//                        "Firak01"
+//                    );
+		    
+		    //Definiere zuerst ein Python Objekt, ohne Argumente		    
+		    PyObject objPython =
+                  factory.create(
+                      sFilePathTotal,
+                      sClassName
+                  );
+		    
+
+		    
+        	//############################################
+		    //### Beispiel, mehr Infos ermitteln mit dem entwickelten PythonObjectInspector
         	//Hole dann den PythonObjectInspector, der aus Python heraus Infos zu einer Python-Klasse geben kann
-		    IProjectZZZ objProjectJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
+		    IProjectZZZ objProjectInspectorJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
 
         	
         	//C:\1fgl\repo\EclipseOxygen_V02\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\reflection\PythonObjectInspectorJYZ.py
         	//C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\reflection\PythonObjectInspectorJYZ.py        	
         	String sInspectorDirectoryPathRelativ = "jyz\\basic\\zBasic\\reflection";
         	String sInspectorFileName = "PythonObjectInspectorJYZ.py";
-  		    String sInspectorFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sInspectorDirectoryPathRelativ, sInspectorFileName, SOURCEFOLDERTYPEZZZ.src);
+  		    String sInspectorFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectInspectorJyz, sInspectorDirectoryPathRelativ, sInspectorFileName, SOURCEFOLDERTYPEZZZ.src);
   		    System.out.println("sInspectorFilePathTotal='" + sInspectorFilePathTotal + "'");
   		  
   		    String sInspectorClass = "PythonObjectInspectorJYZ";
@@ -108,18 +118,31 @@ public class DebugJ02ythonObjectFactory_Main02ZZ {
             	System.out.println(sMethod);
             }
             
-            // Informationen zu einer bestimmten Methode
+            //+++++++++++ Beispiel
+            // Informationen zu einer bestimmten Methode mit dem PythonInspctor holen
             PyObject pyMethodInfo =
             		objPythonInspector.invoke("getMethodInfo", 
                                    new PyObject[] {
-                                       new PyString("compute") //"getName"
+                                       new PyString("computeNameTotal") //"getName"
                                    });
+            //+++++++++++++++++++++++++++++++++++++++++++
+            //##########################################################################################
             
+            //##########################################################################################
+            //Python-Tryout Klasse
+            //Setze Werte, beachte, das Argument wird als PyString im PyObject Array übergeben.
+            PyObject pyMethodSetSurname =
+    		objPython.invoke("setSurname",
+    				 new PyObject[] {
+                             new PyString("Jythoncoder")
+                         });
+                    
+                   
             
             //+++++++++++++++++++++++++++++++++++++++++++++++
             // Python-Rückgabewert übernehmen
             PyObject objResult =
-                objPython.invoke("getName");
+                objPython.invoke("computeNameTotal");
 
             String sName = objResult.toString();
 

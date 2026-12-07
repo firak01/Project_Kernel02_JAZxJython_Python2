@@ -4,7 +4,12 @@ package jaz.debug.jython.factory;
 import org.jython.book03.util.JythonObjectFactory;
 import org.jython.book03.interfaces.BuildingType;
 
-public class Debug01JythonObjectToJavaFactory_Main01ZZZ {
+/**Verwendet die Beispielklasse aus dem Buch.
+ * 
+ * @author Fritz Lindhauer
+ *
+ */
+public class Debug01JythonObjectToJavaFactory_Main01 {
 
     private static void print(BuildingType building) {
         System.out.println("Building Info: " +
