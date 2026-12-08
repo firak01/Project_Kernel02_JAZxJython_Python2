@@ -4,6 +4,7 @@ import org.python.core.PyList;
 import org.python.core.PyObject;
 import org.python.core.PyString;
 
+import alternative.jython.test.IDummyForJythonZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
@@ -54,12 +55,17 @@ public class Main {
 public class Debug04JythonObjectToJavaFactoryZZZ_Main01 {
 
     public static void main(String[] args) {
+    	JythonObjectToJavaFactoryZZZ factory = null;
     	
-    	TODOGOON20261207 Konstruktor am Buchoriginal anlehnen. Erst einmal.
-    	JythonObjectToJavaFactoryZZZ factory = new JythonObjectToJavaFactoryZZZ();
-    	//JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
-
         try {
+        	//TODOGOON20261207 Konstruktor am Buchoriginal anlehnen. Erst einmal.
+        	String sDirectoryPyzPathRelativ = "jyz";
+        	String sModuleName=sDirectoryPyzPathRelativ;
+        	String sClassName = "HelloSrcWithInterfaceJAZ";
+        	factory = new JythonObjectToJavaFactoryZZZ(IDummyForJythonZZZ.class, sModuleName,sClassName);
+        	//JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
+
+        	
         	//Bisher wurde nur eine Python Klasse aus dem gleichen Projekt aufgerufen
         	//C:\1fgl\repo\EclipseOxygen\Project_Kernel02_JAZxJython_Python2\JAZxJython_Python2\script\helloJava_I_am_a_python_class.py
         	//Pfad in JAZxJython_Python2: "script/helloJava_I_am_a_python_class.py"
@@ -95,22 +101,30 @@ public class Debug04JythonObjectToJavaFactoryZZZ_Main01 {
         	//       Diese wird dann auf das gleiche Pythonscript in einem Folgebeispiel angewendet.
         	//       Dabei wird dann das Java-Objekt mit dem Interface definiert.
           	      	        
-		    IProjectZZZ objProjectJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
-
-		    //C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJYZ.py
-		    String sFileName = "HelloSrcWithInterfaceJAZ.py";
-		    String sDirectoryPyzPathRelativ = "jyz";
+//		    IProjectZZZ objProjectJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
+//
+//		    //C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJYZ.py
+//		    String sFileName = "HelloSrcWithInterfaceJAZ.py";
+//		    
+//		    
+//		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
+//		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
+//			
+//		    //Dieser Weg baut in einer Richtung den Pfad auf
+//		    String sFilePathTotal2 = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
+//		    System.out.println("sFilePathTotal2='" + sFilePathTotal2 + "'");
 		    
-		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
-		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
-			
-		    //Dieser Weg baut in einer Richtung den Pfad auf
-		    String sFilePathTotal2 = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sDirectoryPyzPathRelativ, sFileName, SOURCEFOLDERTYPEZZZ.src);
-		    System.out.println("sFilePathTotal2='" + sFilePathTotal2 + "'");
-			  
-		    String sClassName = "HelloSrcWithInterfaceJAZ";
-		   
-        	//Definiere zuerst ein Python Objekt, hier mit Argument		    
+		    //Factory verwenden, die ein Interface implementierendes Objekt zurückgibt.
+		    IDummyForJythonZZZ objDummyForJython = (IDummyForJythonZZZ) factory.createObject();
+		    objDummyForJython.setFirstname("Ich bin ein");
+		    objDummyForJython.setSurname("Jythoncoder");
+		    
+		    String sResult = objDummyForJython.computeNameTotal();
+		    System.out.println("sResult='" + sResult + "'");
+		    
+		    
+		    
+		  //Definiere zuerst ein Python Objekt, hier mit Argument		    
 //        	PyObject objPython =
 //                    factory.create(
 //                        sFilePathTotal,
@@ -119,15 +133,16 @@ public class Debug04JythonObjectToJavaFactoryZZZ_Main01 {
 //                    );
 		    
 		    //Definiere zuerst ein Python Objekt, ohne Argumente		    
-		    PyObject objPython =
-                  factory.create(
-                      sFilePathTotal,
-                      sClassName
-                  );
-		    
-
+//		    PyObject objPython =
+//                  factory.create(
+//                      sFilePathTotal,
+//                      sClassName
+//                  );
 		    
         	//############################################
+		    /* Da wir jetzt kein Python Objekt haben können wir den Inspector nicht darauf ansetzten
+		      
+		     
 		    //### Beispiel, mehr Infos ermitteln mit dem entwickelten PythonObjectInspector
         	//Hole dann den PythonObjectInspector, der aus Python heraus Infos zu einer Python-Klasse geben kann
 		    IProjectZZZ objProjectInspectorJyz = new ProjectZZZ("Project_JYZKernelEngine", "JYZKernelEngine");
@@ -186,11 +201,14 @@ public class Debug04JythonObjectToJavaFactoryZZZ_Main01 {
             System.out.println(
                 "Name aus Python: '" + sName + "';"
             );
-
-        } catch (ExceptionZZZ e) {
-			e.printStackTrace();
+            */
+           	
+        } catch (ExceptionZZZ ez) {
+			ez.printStackTrace();
+        } catch (Exception e) {
+        	e.printStackTrace();    
 		} finally {
-            factory.close();
+			if(factory!=null) factory.close();
         }
     }
 }

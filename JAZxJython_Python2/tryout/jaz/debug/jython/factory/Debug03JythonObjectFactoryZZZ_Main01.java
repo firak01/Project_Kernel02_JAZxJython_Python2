@@ -10,10 +10,7 @@ import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
-import basic.zBasic.util.datatype.string.StringZZZ;
-import basic.zBasic.util.file.FileEasyZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
-import jaz.use.jython.factory.JythonObjectToJavaFactoryZZZ;
 
 public class Debug03JythonObjectFactoryZZZ_Main01 {
 
