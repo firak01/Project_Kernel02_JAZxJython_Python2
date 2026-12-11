@@ -6,6 +6,12 @@ import org.python.core.PyObject;
 import org.python.core.PyString;
 import org.python.util.PythonInterpreter;
 
+import basic.zBasic.reflection.workspace.IProjectZZZ;
+import basic.zBasic.reflection.workspace.ProjectZZZ;
+import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
+import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
+
 import org.python.core.Py;
 
 import org.python.core.PyObject;
@@ -55,78 +61,117 @@ public class JythonObjectToJavaFactoryZZZ {
          interpreter.exec("from Building import Building");
      * 
      */
-    public JythonObjectToJavaFactoryZZZ() {    	
+    public JythonObjectToJavaFactoryZZZ() throws ExceptionZZZ {    	
     }
     
-    // likely want to reuse PySystemState in some clever fashion since expensive to setup...
-    public JythonObjectToJavaFactoryZZZ(PySystemState state, Class interfaceType, String moduleName, String className) {
-    	this.objSystemState = state;
-    	
-    	/*
-    	In Jython können Sie den aktuellen __pyclasspath__ direkt über die Instanz von org.python.core.PySystemState ausgeben lassen.
-Hier ist der Standardweg, um in einem Jython-Skript darauf zuzugreifen:
-python
-import sys
-from org.python.core import PySystemState
-
-# PySystemState-Instanz abrufen
-state = sys.getcurrentpath() # Oder: PySystemState.getBaseState()
-
-# __pyclasspath__ auslesen und ausgeben
-if hasattr(state, '__pyclasspath__'):
-    print(state.__pyclasspath__)
-else:
-    # Alternativ über das sys-Modul von Jython, falls direkt exportiert
-    print(sys.path)  # Enthält in Jython standardmäßig auch die Classpath-Einträge
-
-Wichtige Alternativen in Jython
-
-Falls Sie den gesamten Java-Klassenpfad oder die von Jython aufgelösten Pfade inspizieren möchten, bieten sich diese Wege an:
-• Über sys.path: Jython fusioniert den Java-CLASSPATH und die Python-Pfade automatisch in sys.path. Eine einfache Schleife zeigt alle aktiven Suchpfade:python
-import sys
-for path in sys.path:
-    print(path)
-
-• Über Java-Systemproperties: Möchten Sie den tatsächlichen Java-Klassenpfad sehen, den die JVM verwendet:python
-from java.lang import System
-print(System.getProperty("java.class.path"))
-    	 */
+    
+    public JythonObjectToJavaFactoryZZZ(Class interfaceType, String sModuleName, String sClassName) throws ExceptionZZZ {
+    	//Original:
+        //this(new PySystemState(), interfaceType, moduleName, className);
     	
     	//Das funktioniert momentan nur, wenn das Modul und die Python-Datei im gleichen Verzeichnis wie das Java-Projekt liegen.
     	//PROBLEM, Fehlermeldung: No module named jyz
     	//Lösungsansatz: Pythonpath erweitern um das andere Eclipse - Pythonprojekt
+        //               ABER: Die Erweiterung des PYTHONPATH muss in Py.getSystemState() erfolgen und nicht in einem ggfs. neu erzeugten new PySystemState() Objekt.
     	
-    	//Gesamtpfad=     C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJAZ.py
-    	
-    	//String sPathA = "C:\\HIS-Workspace\\1fgl\\repo\\EclipseOxygen\\Project_JYZKernelEngine\\JYZKernelEngine\\src";
-    	
-    	//wg. invalid escape Sequenzen jeweils den Backslash durch Slash ersetzt 
-    	String sPathB = "C:/HIS-Workspace/1fgl/repo/EclipseOxygen/Project_JYZKernelEngine/JYZKernelEngine/src";
-    	  
-    	//String sPathC = "__pyclasspath__/Project_JYZKernelEngine/JYZKernelEngine/src";
-    	//String sPathD = "__pyclasspath__/../../Project_JYZKernelEngine/JYZKernelEngine/src";
-    	//String sPathE = "__pyclasspath__/../../../../../../Project_JYZKernelEngine/JYZKernelEngine/src";
-    	
-    	//this.objSystemState.path.remove(3);
-    	//this.objSystemState.path.remove(2);
-    	//this.objSystemState.path.remove(1);
-    	//this.objSystemState.path.remove(0);
-    	
-    	this.addPythonPath(sPathB);
-    	
-    	
-    	String sModuleName = moduleName;
-    	//Klappt auch nicht sModuleName = "C:/HIS-Workspace/1fgl/repo/EclipseOxygen/Project_JYZKernelEngine/JYZKernelEngine/src/jyz";
-    			
-        this.interfaceType = interfaceType;
-        PyObject importer = state.getBuiltins().__getitem__(Py.newString("__import__"));
-        PyObject module = importer.__call__(Py.newString(sModuleName));
-        klass = module.__getattr__(className);
-        System.err.println("module=" + module + ",class=" + klass);
+    	//###############################################################################
+    	//FGL - Wichtig:  Py.getSystemState() wird intern verwendet!!! Einfach new PySystemState() funktioniert nur in Projekten, die nicht andere Projekte einbinden.
+    	//                Es wird sonst die Ergänzung des PYTHONPATH, in dem Jython sucht (intern .getSystemState().path   ) nicht beachtet.
+    	//Darum
+    	//this.objSystemState = Py.getSystemState();
+    	//bzw. hier im Konstruktor
+    	this(Py.getSystemState(), interfaceType, sModuleName, sClassName);
     }
+    
+    
+    public JythonObjectToJavaFactoryZZZ(Class interfaceType, IProjectZZZ objProject, String moduleName, String className) throws ExceptionZZZ {  	
+    	//Je nach Umgebung anderes Repository
+    	//Gesamtpfad=     C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJAZ.py
+    	//                C:\1fgl\repo\EclipseOxygen\              Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJYZ.py
+    	
+    	//#### Erweitere den PYTHONPATH
+    	//1. Hole den default SystemState
+    	//FGL - Wichtig:  Py.getSystemState() wird intern verwendet!!! Einfach new PySystemState() funktioniert nur in Projekten, die nicht andere Projekte einbinden.
+    	//                Es wird sonst die Ergänzung des PYTHONPATH, in dem Jython sucht (intern .getSystemState().path   ) nicht beachtet.
+    	//Darum:
+    	PySystemState objSystemState = Py.getSystemState();
+    	
+    	//2. Hole den SourceFolder des Projekts
+    	String sSourcePathTotal = ReflectWorkspaceZZZ.computeWorkspaceSourceFolderPathTotal(objProject, SOURCEFOLDERTYPEZZZ.src);
+		System.out.println("sSourcePathTotal='" + sSourcePathTotal + "'");
+		
+		//3. Füge den SourceFolder dem PythonPath hinzu. Wichtig. Das greift nur im default Py.getSystemState()
+		this.objSystemState = objSystemState;
+		
+    	//this.addPythonPath(sPathB);
+    	this.insertPythonPathAsFirst(sSourcePathTotal); //wird als erstes durchsucht...
+       	
+    	JythonObjectToJavaFactoryNew_(objSystemState, interfaceType, moduleName, className);
+    }
+    
+    
+    // likely want to reuse PySystemState in some clever fashion since expensive to setup...
+    public JythonObjectToJavaFactoryZZZ(PySystemState state, Class interfaceType, String sModuleName, String sClassName) throws ExceptionZZZ {
+    	JythonObjectToJavaFactoryNew_(state, interfaceType, sModuleName, sClassName);
+    }
+    
+    /**
+     * 
+     * In Jython können Sie den aktuellen __pyclasspath__ direkt über die Instanz von org.python.core.PySystemState ausgeben lassen.
+		Hier ist der Standardweg, um in einem Jython-Skript darauf zuzugreifen:
+		python
+		import sys
+		from org.python.core import PySystemState
+		
+		# PySystemState-Instanz abrufen
+		state = sys.getcurrentpath() # Oder: PySystemState.getBaseState()
+		
+		# __pyclasspath__ auslesen und ausgeben
+		if hasattr(state, '__pyclasspath__'):
+		    print(state.__pyclasspath__)
+		else:
+		    # Alternativ über das sys-Modul von Jython, falls direkt exportiert
+		    print(sys.path)  # Enthält in Jython standardmäßig auch die Classpath-Einträge
+		
+		Wichtige Alternativen in Jython
+		
+		Falls Sie den gesamten Java-Klassenpfad oder die von Jython aufgelösten Pfade inspizieren möchten, bieten sich diese Wege an:
+		• Über sys.path: Jython fusioniert den Java-CLASSPATH und die Python-Pfade automatisch in sys.path. Eine einfache Schleife zeigt alle aktiven Suchpfade:python
+		import sys
+		for path in sys.path:
+		    print(path)
+		
+		• Über Java-Systemproperties: Möchten Sie den tatsächlichen Java-Klassenpfad sehen, den die JVM verwendet:python
+		from java.lang import System
+		print(System.getProperty("java.class.path"))
+     * 
+     * @param state
+     * @param interfaceType
+     * @param moduleName
+     * @param className
+     * @return
+     * @throws ExceptionZZZ
+     */
+    private boolean JythonObjectToJavaFactoryNew_(PySystemState state, Class interfaceType, String sModuleName, String sClassName) throws ExceptionZZZ {
+    	boolean bReturn = false;
+    	main:{
+    		this.objSystemState = state;
 
-    public JythonObjectToJavaFactoryZZZ(Class interfaceType, String moduleName, String className) {
-        this(new PySystemState(), interfaceType, moduleName, className);
+		    this.interfaceType = interfaceType;
+		    PyObject importer = state.getBuiltins().__getitem__(Py.newString("__import__"));
+		        
+		    //Merke: Der verwendete PYTHONPATH steht in .getSystemState().path internen Property
+		    //       Bzw. da wir den hier übernehmen in: this.objSystemState.path
+		        
+		    //Merke: in der imp.class
+		    //Debugger Zeile 864 wird dann ein absoluter Pfad ausgewertet der PYTHONPATH Angaben. Bei der Suche nach dem Modulnamen.    	
+		    PyObject module = importer.__call__(Py.newString(sModuleName));
+		    klass = module.__getattr__(sClassName);
+		    System.err.println("module=" + sModuleName + ",class=" + klass);
+        	
+        	bReturn = true;
+    	}//end main:
+        return bReturn;
     }
 
     public Object createObject() {
@@ -164,6 +209,13 @@ print(System.getProperty("java.class.path"))
     //Darum den PYTHONPATH erweitern um den Pfad zum Python-Eclipse-Projekt.    
     public void addPythonPath(String sPath) {    	
         this.objSystemState.path.append(
+            new PyString(sPath)
+        );
+    }
+    
+    //PYTHONPATH erweitern, nach vorne setzen, wird zuerst durchsucht
+    public void insertPythonPathAsFirst(String sPath) {    	
+        this.objSystemState.path.insert(0,
             new PyString(sPath)
         );
     }

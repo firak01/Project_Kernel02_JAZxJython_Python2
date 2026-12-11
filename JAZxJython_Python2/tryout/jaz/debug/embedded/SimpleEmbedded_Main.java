@@ -10,7 +10,7 @@ import org.python.core.*;
  * @author Fritz Lindhauer
  *
  */
-public class SimpleEmbedded { 
+public class SimpleEmbedded_Main { 
     public static void main(String[] args) throws PyException { 
         PythonInterpreter interp = new PythonInterpreter();
 

@@ -20,6 +20,7 @@ Created on 22.11.2026
 # man kann das package auch nicht "faken", selbst wenn man die Scripte redundant an der Stelle jaz ablegen würde. 
 #oJythonKernel = JythonKernelJYZ()
 #oJythonKernel.addProject('JAZDummy', 'Projekt_Kernel02_JAZDummy\JAZDummy')
+#oJythonKernel.addProject('JAZKernelEngine', 'Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine')
 #oJythonKernel.loadProjectPaths()
 
 # Nun das Java Interface importieren, wenn man das Script aus Java startet reicht das.
