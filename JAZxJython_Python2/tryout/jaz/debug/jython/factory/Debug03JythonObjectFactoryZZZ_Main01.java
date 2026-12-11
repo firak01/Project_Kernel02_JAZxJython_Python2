@@ -17,9 +17,11 @@ public class Debug03JythonObjectFactoryZZZ_Main01 {
     public static void main(String[] args) {
     	
     	//JythonObjectToJavaFactoryZZZ factory = new JythonObjectToJavaFactoryZZZ();
-    	JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
+    	JythonObjectFactoryZZZ factory = null;
 
         try {
+        	factory = new JythonObjectFactoryZZZ();
+        	
         	//Bisher wurde nur eine Python Klasse aus dem gleichen Projekt aufgerufen
         	//C:\1fgl\repo\EclipseOxygen\Project_Kernel02_JAZxJython_Python2\JAZxJython_Python2\script\helloJava_I_am_a_python_class.py
         	//Pfad in JAZxJython_Python2: "script/helloJava_I_am_a_python_class.py"

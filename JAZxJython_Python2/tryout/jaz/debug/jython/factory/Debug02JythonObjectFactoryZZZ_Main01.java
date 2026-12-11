@@ -2,15 +2,16 @@ package jaz.debug.jython.factory;
 
 import org.python.core.PyObject;
 
+import basic.zBasic.ExceptionZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
 
 public class Debug02JythonObjectFactoryZZZ_Main01 {
 
     public static void main(String[] args) {
     	
-    	JythonObjectFactoryZZZ factory = new JythonObjectFactoryZZZ();
-
+    	JythonObjectFactoryZZZ factory = null;
         try {
+        	factory = new JythonObjectFactoryZZZ();
             PyObject objPython =
                 factory.create(
                     "script/helloJava_I_am_a_python_class.py",
@@ -31,7 +32,9 @@ public class Debug02JythonObjectFactoryZZZ_Main01 {
                 "Name aus Python: " + sName
             );
 
-        } finally {
+        } catch (ExceptionZZZ e) {			
+			e.printStackTrace();
+		} finally {
             factory.close();
         }
     }

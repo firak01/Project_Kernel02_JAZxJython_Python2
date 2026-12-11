@@ -61,11 +61,14 @@ public class JythonObjectToJavaFactoryZZZ {
          interpreter.exec("from Building import Building");
      * 
      */
-    public JythonObjectToJavaFactoryZZZ() throws ExceptionZZZ {    	
+    public JythonObjectToJavaFactoryZZZ() throws ExceptionZZZ {  
+    	super();
     }
     
     
     public JythonObjectToJavaFactoryZZZ(Class interfaceType, String sModuleName, String sClassName) throws ExceptionZZZ {
+    	super();
+    	
     	//Original:
         //this(new PySystemState(), interfaceType, moduleName, className);
     	
@@ -80,11 +83,13 @@ public class JythonObjectToJavaFactoryZZZ {
     	//Darum
     	//this.objSystemState = Py.getSystemState();
     	//bzw. hier im Konstruktor
-    	this(Py.getSystemState(), interfaceType, sModuleName, sClassName);
+    	JythonObjectToJavaFactoryNew_(Py.getSystemState(), interfaceType, sModuleName, sClassName);
     }
     
     
-    public JythonObjectToJavaFactoryZZZ(Class interfaceType, IProjectZZZ objProject, String moduleName, String className) throws ExceptionZZZ {  	
+    public JythonObjectToJavaFactoryZZZ(Class interfaceType, IProjectZZZ objProject, String moduleName, String className) throws ExceptionZZZ {
+    	super();
+    	
     	//Je nach Umgebung anderes Repository
     	//Gesamtpfad=     C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJAZ.py
     	//                C:\1fgl\repo\EclipseOxygen\              Project_JYZKernelEngine\JYZKernelEngine\src\jyz\HelloSrcWithInterfaceJYZ.py

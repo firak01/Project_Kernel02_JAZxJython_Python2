@@ -29,6 +29,24 @@ public class JythonObjectFactoryZZZ {
     private final Map<String, PythonInterpreter> hmInterpreter
         = new HashMap<String, PythonInterpreter>();
 
+    
+    /** Diese Klasse verwendet den Interpreter, um PyObject Objekte zu erstellen und Code auszuführen. 
+         PythonInterpreter interpreter = new PythonInterpreter();
+         interpreter.exec("from Building import Building");
+         
+         Das ist anders als die JythonObjectToJavaFactoryZZZ, 
+         die viele internen Jython Methoden nutzt, aber Objekte zurückliefert, 
+         von Python Klassen, die ein Java Interface implementieren.
+     * 
+     */
+    public JythonObjectFactoryZZZ() throws ExceptionZZZ {  
+    	super();
+    }
+
+    
+    
+    //########################
+    
     /**
      * Erzeugt ein Python-Objekt.
      *
