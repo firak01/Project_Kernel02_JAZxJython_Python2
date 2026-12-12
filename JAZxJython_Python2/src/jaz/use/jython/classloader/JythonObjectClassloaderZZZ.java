@@ -95,12 +95,13 @@ public class JythonObjectClassloaderZZZ extends AbstractObjectZZZ implements Clo
 
 	    //Repository auf verschiedenen Maschinen unterschiedlich
     	//C:\1fgl\repo\EclipseOxygen_V02\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\reflection\PythonObjectInspectorJYZ.py
-    	//C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\reflection\PythonObjectInspectorJYZ.py        	
+    	//C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\zBasic\reflection\PythonObjectInspectorJYZ.py
+	    SOURCEFOLDERTYPEZZZ enumSourceFolder = SOURCEFOLDERTYPEZZZ.src;
     	String sPackage = "jyz\\basic\\zBasic\\reflection";
     	String sFile = "PythonObjectInspectorJYZ.py";
-		String sInspectorFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sPackage, sFile, SOURCEFOLDERTYPEZZZ.src);
-		System.out.println("sInspectorFilePathTotal='" + sInspectorFilePathTotal + "'");
-		String sInspectorClass = "PythonObjectInspectorJYZ";
+    	String sInspectorClass = "PythonObjectInspectorJYZ";
+		String sInspectorFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProjectJyz, sPackage, sFile, enumSourceFolder);
+		System.out.println("sInspectorFilePathTotal='" + sInspectorFilePathTotal + "'");		
 		PyObject objPypthon = this.getPythonObject();
 		if(objPython==null) {
 			ExceptionZZZ ez = new ExceptionZZZ("PythonObject", iERROR_PROPERTY_MISSING, this, ReflectCodeZZZ.getMethodCurrentName());

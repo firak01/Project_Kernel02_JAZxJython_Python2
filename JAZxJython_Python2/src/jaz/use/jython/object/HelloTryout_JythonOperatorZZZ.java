@@ -15,7 +15,7 @@ public class HelloTryout_JythonOperatorZZZ<T> extends AbstractJythonObjectOperat
 		super();
 	}
 	
-	public String compute() throws ExceptionZZZ {
+	public String compute(String sArgument) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 		
@@ -28,8 +28,7 @@ public class HelloTryout_JythonOperatorZZZ<T> extends AbstractJythonObjectOperat
     		SOURCEFOLDERTYPEZZZ enumSourceFolder = SOURCEFOLDERTYPEZZZ.tryout;
 	    	String sPackage = "pyz";
 	    	String sFile = "HelloTryout_ClassWithConstructorPYZ.py";
-	    	String sClassName = "HelloTryout_ClassWithConstructorPYZ";
-	    	String sArgument = "Firak01 aus JythonOperator Klasse";			 
+	    	String sClassName = "HelloTryout_ClassWithConstructorPYZ";	    			
     		PyObject objPython = objClassloader.createPythonObject(enumSourceFolder, sPackage, sFile, sClassName);	    	
     		PyObject objReturn = objClassloader.executeMethod("compute",sArgument);
     		sReturn = objReturn.toString();

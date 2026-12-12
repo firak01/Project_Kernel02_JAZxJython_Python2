@@ -27,8 +27,10 @@ public class Debug01JythonObjectOperator_Main01 {
     public static void main(String[] args) {
     	JythonObjectClassloaderZZZ objClassloader = null;
     	try {
+    		String sArgument = "Firak01 aus JythonOperator Klasse";	
+    		
     		HelloTryout_JythonOperatorZZZ objJythonOperator = new HelloTryout_JythonOperatorZZZ();
-    		String sResult = objJythonOperator.compute();
+    		String sResult = objJythonOperator.compute(sArgument);
     		System.out.println(sResult);
     		
     	 } catch (ExceptionZZZ ez) {
