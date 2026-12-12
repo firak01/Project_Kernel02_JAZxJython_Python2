@@ -7,7 +7,7 @@ import org.python.core.PyString;
 import alternative.jython.test.IDummyForJythonZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
-import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectUserZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;

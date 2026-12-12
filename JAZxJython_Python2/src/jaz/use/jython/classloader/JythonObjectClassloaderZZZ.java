@@ -11,6 +11,7 @@ import org.python.netty.handler.codec.serialization.ObjectEncoderOutputStream;
 
 import com.mchange.v2.sql.filter.SynchronizedFilterDataSource;
 
+import basic.zBasic.AbstractObjectZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.ObjectZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
@@ -21,7 +22,8 @@ import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.abstractList.ArrayListUtilZZZ;
 import basic.zBasic.util.datatype.string.StringArrayZZZ;
-import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
+import basic.zBasic.reflection.workspace.AbstractWorkspaceUseObjectZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectUserZZZ.SOURCEFOLDERTYPEZZZ;
 import jaz.use.jython.factory.JythonObjectFactoryZZZ;
 
 /**Klasse um Python - Klassen zu holen.
@@ -31,7 +33,7 @@ import jaz.use.jython.factory.JythonObjectFactoryZZZ;
  * @author Fritz Lindhauer
  *
  */
-public class JythonObjectClassloaderZZZ extends ObjectZZZ implements Closeable, IProjectUserZZZ {
+public class JythonObjectClassloaderZZZ extends AbstractObjectZZZ implements Closeable, IProjectUserZZZ {
 	
 	protected IProjectZZZ objProject = null;
 	protected JythonObjectFactoryZZZ objFactory = null;
@@ -274,5 +276,4 @@ public class JythonObjectClassloaderZZZ extends ObjectZZZ implements Closeable, 
 			this.objFactory.close();
 		}
 	}
-
 }

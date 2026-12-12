@@ -10,7 +10,7 @@ import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectUserZZZ.SOURCEFOLDERTYPEZZZ;
 
 import org.python.core.Py;
 
